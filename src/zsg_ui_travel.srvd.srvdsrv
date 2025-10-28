@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition Travel'
+define service ZSG_UI_TRAVEL {
+  expose ZSG_C_Travels  as Travel;
+  expose Zsg_C_Bookings as Booking;
+}

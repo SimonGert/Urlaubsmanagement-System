@@ -1,0 +1,68 @@
+managed implementation in class zbp_sg_r_travel unique;
+strict ( 2 );
+
+define behavior for ZSG_R_Travel alias Travel
+persistent table zsg_travel_a
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+
+  create ( authorization : global );
+  update;
+  delete;
+
+  field ( readonly, numbering : managed ) TravelUuid;
+
+  static action ShowTestMessage;
+
+  association _Bookings { create; }
+
+   mapping for Zsg_travel_a corresponding
+  {
+    AgencyId = agency_id;
+    BeginDate = begin_date;
+    BookingFee = booking_fee;
+    CreatedAt = created_at;
+    CreatedBy = created_by;
+    CurrencyCode = currency_code;
+    CustomerId = customer_id;
+    Description = description;
+    EndDate = end_date;
+    LastChangedAt = last_changed_at;
+    LastChangedBy = last_changed_by;
+    Status = status;
+    TotalPrice = total_price;
+    TravelId = travel_id;
+    TravelUuid = travel_uuid;
+  }
+
+}
+
+define behavior for Zsg_R_Booking alias Booking
+persistent table zsg_booking
+lock dependent by _Travel
+authorization dependent by _Travel
+{
+  update;
+  delete;
+
+  association _Travel;
+
+  field ( readonly, numbering : managed ) BookingUuid;
+  field ( readonly ) TravelUuid;
+
+
+  mapping for Zsg_booking corresponding
+  {
+    BookingDate = booking_date;
+    BookingId = booking_id;
+    BookingUuid = booking_uuid;
+    CarrierId = carrier_id;
+    ConnectionId = connection_id;
+    CurrencyCode = currency_code;
+    FlightDate = flight_date;
+    FlightPrice = flight_price;
+    TravelUuid = Travel_uuid;
+  }
+}

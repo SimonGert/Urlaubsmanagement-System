@@ -1,0 +1,21 @@
+projection;
+strict ( 2 );
+
+define behavior for ZSG_C_Travels alias Travel
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _Bookings { create; }
+
+  use action ShowTestMessage;
+}
+
+define behavior for Zsg_C_Bookings alias Booking
+{
+  use update;
+  use delete;
+
+  use association _Travel;
+}
